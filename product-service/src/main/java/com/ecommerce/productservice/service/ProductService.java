@@ -76,4 +76,14 @@ public class ProductService {
                 product.getCreatedAt()
         );
     }
+
+    @Transactional
+    public void reduceStock(Long id, Integer quantity) {
+        Product product = findProductOrThrow(id);
+        if (product.getStockQuantity() < quantity) {
+            throw new IllegalArgumentException("Insufficient stock for product: " + product.getName());
+        }
+        product.setStockQuantity(product.getStockQuantity() - quantity);
+        productRepository.save(product);
+    }
 }

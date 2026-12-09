@@ -47,4 +47,11 @@ public class ProductController {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build(); // Returns 204 No Content
     }
+
+
+    @PutMapping("/{id}/reduce-stock")
+    public ResponseEntity<Void> reduceStock(@PathVariable Long id, @RequestParam Integer quantity) {
+        productService.reduceStock(id, quantity);
+        return ResponseEntity.ok().build();
+    }
 }
